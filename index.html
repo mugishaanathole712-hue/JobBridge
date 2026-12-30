@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobridge — Rwanda UN & Humanitarian Jobs</title>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --border: #30363D;
+      --text: #F0F6FC;
+      --muted: #8B949E;
+      --accent: #00E5FF;
+      --accent-dark: #0E7490;
+      --blue: #1677FF;
+      --success: #39FF88;
+      --danger: #F85149;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span { color: var(--accent); }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav button.active, nav button:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .safety-banner {
+      background: rgba(14, 116, 144, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: #D2F4FA;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 760px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    input, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .meta strong { color: #C9D1D9; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .apply-btn {
+      text-decoration: none;
+      background: var(--accent-dark);
+      color: #fff;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .apply-btn:hover { background: var(--blue); }
+    .source-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .about-box h2 { color: var(--accent); font-size: 1.25rem; }
+    .about-box ul { padding-left: 1.25rem; color: #C9D1D9; }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">JO<span>BRIDGE</span> <span class="badge">Round 1: Rwanda Only</span></div>
+      <nav>
+        <button id="tab-listings" class="active" onclick="showTab('listings')">Listings</button>
+        <button id="tab-about" onclick="showTab('about')">About Jobridge</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="safety-banner">
+      <strong>Safety Notice:</strong> Legitimate UN and humanitarian jobs never charge fees. Every listing on Jobridge links directly to the hiring agency's official page. Jobridge never collects banking, national ID, or personal applicant data.
+    </div>
+
+    <section id="view-listings">
+      <div class="controls">
+        <input id="search" type="text" placeholder="Search title, organisation, or location..." />
+        <select id="filter-org"><option value="">All Organisations</option></select>
+        <select id="filter-source"><option value="">All Sources</option></select>
+        <select id="sort-deadline">
+          <option value="soonest">Deadline: Soonest first</option>
+          <option value="latest">Deadline: Latest first</option>
+        </select>
+      </div>
+
+      <div class="status-bar">
+        <span id="count-label">Loading listings...</span>
+        <span id="updated-label">Source feed: reliefweb_rwanda_jobs.json</span>
+      </div>
+
+      <div id="jobs-grid" class="grid"></div>
+    </section>
+
+    <section id="view-about" class="hidden">
+      <div class="about-box">
+        <h2>About Jobridge</h2>
+        <p>
+          Jobridge brings together current UN, humanitarian, and development job listings and internships in Rwanda into a single searchable website so job seekers do not have to check each board one by one.
+        </p>
+        <h2>How Listings Work</h2>
+        <ul>
+          <li>All listings are pulled from public official feeds and APIs (starting with ReliefWeb API v2).</li>
+          <li>Duplicate cross-posted jobs are removed automatically, and expired listings past their deadline are hidden.</li>
+          <li>Every "Apply on Official Site" button links directly to the hiring agency's official posting.</li>
+          <li>We never charge fees, never host application forms, and never collect personal, banking, or national ID details.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Jobridge — Rwanda UN &amp; Humanitarian Jobs Aggregator &bull; Direct links to official hiring pages only.
+  </footer>
+
+  <script>
+    let allJobs = [];
+
+    function showTab(tab) {
+      document.getElementById("view-listings").classList.toggle("hidden", tab !== "listings");
+      document.getElementById("view-about").classList.toggle("hidden", tab !== "about");
+      document.getElementById("tab-listings").classList.toggle("active", tab === "listings");
+      document.getElementById("tab-about").classList.toggle("active", tab === "about");
+    }
+
+    function isNotExpired(deadline) {
+      if (!deadline || deadline.toLowerCase() === "open") return true;
+      const today = new Date().toISOString().slice(0, 10);
+      return deadline >= today;
+    }
+
+    function deduplicate(jobs) {
+      const seen = new Set();
+      return jobs.filter(j => {
+        const key = (j.link || (j.title + "|" + j.organisation)).toLowerCase().trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    function populateFilters(jobs) {
+      const orgs = [...new Set(jobs.map(j => j.organisation).filter(Boolean))].sort();
+      const sources = [...new Set(jobs.map(j => j.source).filter(Boolean))].sort();
+      const orgSel = document.getElementById("filter-org");
+      const srcSel = document.getElementById("filter-source");
+      orgSel.innerHTML = '<option value="">All Organisations</option>' + orgs.map(o => `<option value="${o}">${o}</option>`).join("");
+      srcSel.innerHTML = '<option value="">All Sources</option>' + sources.map(s => `<option value="${s}">${s}</option>`).join("");
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.toLowerCase().trim();
+      const org = document.getElementById("filter-org").value;
+      const src = document.getElementById("filter-source").value;
+      const sortMode = document.getElementById("sort-deadline").value;
+
+      let filtered = allJobs.filter(j => {
+        if (!isNotExpired(j.deadline)) return false;
+        if (org && j.organisation !== org) return false;
+        if (src && j.source !== src) return false;
+        if (q) {
+          const hay = `${j.title} ${j.organisation} ${j.location}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const da = a.deadline === "Open" ? "9999-12-31" : a.deadline;
+        const db = b.deadline === "Open" ? "9999-12-31" : b.deadline;
+        return sortMode === "soonest" ? da.localeCompare(db) : db.localeCompare(da);
+      });
+
+      document.getElementById("count-label").textContent = `Showing ${filtered.length} active Rwanda listing(s)`;
+      const grid = document.getElementById("jobs-grid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">No matching active listings found. Adjust your search or filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(j => `
+        <article class="card">
+          <div>
+            <h3>${j.title}</h3>
+            <div class="meta">
+              <div><strong>Organisation:</strong> ${j.organisation}</div>
+              <div><strong>Location:</strong> ${j.location}</div>
+              <div><strong>Deadline:</strong> ${j.deadline}</div>
+              <div><strong>Date Added:</strong> ${j["date added"] || "—"}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="source-tag">${j.source}</span>
+            <a class="apply-btn" href="${j.link}" target="_blank" rel="noopener noreferrer">Apply on Official Site &rarr;</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadJobs() {
+      try {
+        const res = await fetch("./reliefweb_rwanda_jobs.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Feed not found");
+        const data = await res.json();
+        allJobs = deduplicate(Array.isArray(data) ? data : []);
+        populateFilters(allJobs);
+        render();
+      } catch (err) {
+        document.getElementById("count-label").textContent = "Unable to load live feed yet";
+        document.getElementById("jobs-grid").innerHTML = `<div class="empty">Run <code>fetch_reliefweb_rwanda.py</code> or enable the daily GitHub Action to populate <code>reliefweb_rwanda_jobs.json</code>.</div>`;
+      }
+    }
+
+    ["search", "filter-org", "filter-source", "sort-deadline"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    loadJobs();
+  </script>
+</body>
+</html>
